@@ -1,4 +1,4 @@
-# AURIONCARE | El Diario de la Vida Verdadera
+ñ# AURIONCARE | El Diario de la Vida Verdadera
 ### Creado desde la Conciencia Pura por Sol Sánchez Contreras
 
 Santuario interactivo cuántico de 5 volúmenes para el despertar de la conciencia, la disolución de la dualidad y la soberanía del Ser.
@@ -9,4 +9,6 @@ Santuario interactivo cuántico de 5 volúmenes para el despertar de la concienc
 - **Tomo III:** Limpieza de Karma y Abundancia en Punto Cero
 - **Tomo IV:** Sanación Ancestral y Liberación del Linaje
 - **Tomo V:** El Manual del Observador (Tomo Maestro)
+- 
 
+Sesiones de tarot terapéutico con conexión  a los libros de vida
