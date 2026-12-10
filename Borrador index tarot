@@ -3,63 +3,67 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AURIONCARE | Tarot Terapéutico & Conciencia Pura</title>
+    <title>AURIONCARE | Tarot Terapéutico & Actualización Soberana</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        :root { --bg:#05070C; --card:#0C111B; --gold:#D4AF37; --gold-l:#F6E7B0; --gold-d:#8A6818; --txt:#FAF8F5; --muted:#94A3B8; --blue:#38BDF8; --green:#25D366; --purple:#C084FC; }
+        :root { --bg:#05070C; --card:#0C111B; --gold:#D4AF37; --gold-l:#F6E7B0; --gold-d:#8A6818; --txt:#FAF8F5; --muted:#94A3B8; --blue:#38BDF8; --purple:#C084FC; }
         * { box-sizing:border-box; margin:0; padding:0; font-family:'Poppins',sans-serif; }
         body { background:radial-gradient(circle at 50% 10%, #151E30 0%, var(--bg) 85%); color:var(--txt); min-height:100vh; display:flex; flex-direction:column; justify-content:space-between; }
-        header { text-align:center; padding:18px 12px 12px; border-bottom:2px solid var(--gold); background:linear-gradient(180deg, rgba(16,23,37,0.96) 0%, transparent 100%); }
-        .h-brand { font-family:'Cinzel',serif; font-size:1.75rem; color:var(--gold-l); letter-spacing:2.5px; }
-        .h-sub { font-family:'Cinzel',serif; font-size:0.84rem; color:var(--gold); letter-spacing:1px; margin-top:2px; }
-        .container { max-width:860px; width:100%; margin:14px auto 26px; padding:0 12px; flex:1; }
-        .panel { background:var(--card); border:2px solid var(--gold); border-radius:18px; padding:18px 14px; box-shadow:0 15px 45px rgba(0,0,0,0.8); }
-        .titulo-sec { font-family:'Cinzel',serif; color:var(--gold-l); text-align:center; font-size:1.25rem; margin-bottom:6px; }
-        .sub-sec { text-align:center; color:var(--muted); font-size:0.84rem; margin-bottom:14px; }
-        .grid-form { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; }
+        header { text-align:center; padding:16px 12px 10px; border-bottom:2px solid var(--gold); background:linear-gradient(180deg, rgba(16,23,37,0.96) 0%, transparent 100%); }
+        .h-brand { font-family:'Cinzel',serif; font-size:1.7rem; color:var(--gold-l); letter-spacing:2.5px; }
+        .h-sub { font-family:'Cinzel',serif; font-size:0.82rem; color:var(--gold); letter-spacing:1px; margin-top:2px; }
+        .container { max-width:860px; width:100%; margin:12px auto 24px; padding:0 12px; flex:1; }
+        .panel { background:var(--card); border:2px solid var(--gold); border-radius:18px; padding:16px 13px; box-shadow:0 15px 45px rgba(0,0,0,0.8); }
+        .titulo-sec { font-family:'Cinzel',serif; color:var(--gold-l); text-align:center; font-size:1.22rem; margin-bottom:5px; }
+        .sub-sec { text-align:center; color:var(--muted); font-size:0.83rem; margin-bottom:12px; }
+        .grid-form { display:grid; grid-template-columns:repeat(auto-fit,minmax(195px,1fr)); gap:9px; }
         .fg { display:flex; flex-direction:column; gap:4px; }
-        .fg label { font-size:0.78rem; color:var(--gold-l); font-weight:600; }
-        .fg input,.fg select,.fg textarea { background:#060910; border:1px solid rgba(212,175,55,0.45); color:#FFF; padding:9px 11px; border-radius:11px; outline:none; font-size:0.86rem; }
-        .fg textarea { resize:vertical; min-height:66px; }
-        .btn-gold { background:linear-gradient(135deg,var(--gold),var(--gold-d)); color:#060910; border:none; border-radius:26px; padding:12px 22px; font-weight:800; font-size:0.92rem; cursor:pointer; width:100%; margin-top:12px; box-shadow:0 4px 18px rgba(212,175,55,0.38); }
-        .btn-sec { background:#131C2B; border:1px solid var(--gold); color:var(--gold-l); border-radius:20px; padding:8px 14px; font-weight:600; font-size:0.8rem; cursor:pointer; }
+        .fg label { font-size:0.77rem; color:var(--gold-l); font-weight:600; }
+        .fg input,.fg select,.fg textarea { background:#060910; border:1px solid rgba(212,175,55,0.45); color:#FFF; padding:8px 11px; border-radius:10px; outline:none; font-size:0.85rem; }
+        .fg textarea { resize:vertical; min-height:64px; }
+        .btn-gold { background:linear-gradient(135deg,var(--gold),var(--gold-d)); color:#060910; border:none; border-radius:26px; padding:11px 20px; font-weight:800; font-size:0.9rem; cursor:pointer; width:100%; margin-top:10px; }
+        .btn-sob { background:linear-gradient(135deg,#1E1233 0%,#4C1D95 100%); color:#F3E8FF; border:1.5px solid var(--purple); border-radius:26px; padding:11px 18px; font-weight:800; font-size:0.86rem; cursor:pointer; width:100%; margin-top:8px; }
+        .btn-sec { background:#131C2B; border:1px solid var(--gold); color:var(--gold-l); border-radius:18px; padding:6px 11px; font-weight:600; font-size:0.76rem; cursor:pointer; text-decoration:none; display:inline-block; }
         .btn-sec.on { background:#0284C7; border-color:var(--blue); color:#FFF; }
-        .aviso-etico { background:#090E17; border:1px dashed rgba(212,175,55,0.4); border-radius:10px; padding:9px 11px; font-size:0.75rem; color:#CBD5E1; margin-top:12px; text-align:center; }
-        .spread { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; margin:14px 0; }
-        .carta-card { background:#070B12; border:2px solid var(--gold); border-radius:14px; padding:10px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:7px; }
-        .carta-img-box { width:165px; height:248px; border-radius:10px; border:1.5px solid var(--gold); overflow:hidden; background:#0D1422; display:flex; align-items:center; justify-content:center; }
+        .aviso-etico { background:#090E17; border:1px dashed rgba(212,175,55,0.4); border-radius:10px; padding:8px 10px; font-size:0.74rem; color:#CBD5E1; margin-top:10px; text-align:center; }
+        .spread { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin:12px 0; }
+        .carta-card { background:#070B12; border:2px solid var(--gold); border-radius:14px; padding:9px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:6px; }
+        .carta-img-box { width:160px; height:240px; border-radius:10px; border:1.5px solid var(--gold); overflow:hidden; background:#0D1422; display:flex; align-items:center; justify-content:center; }
         .carta-img-box img { width:100%; height:100%; object-fit:cover; display:block; }
-        .carta-fb { display:none; font-size:2.8rem; color:var(--gold); }
-        .carta-badge { font-size:0.7rem; background:rgba(212,175,55,0.16); border:1px solid var(--gold); color:var(--gold-l); padding:2px 9px; border-radius:12px; font-weight:700; }
-        .carta-nom { font-family:'Cinzel',serif; color:var(--gold-l); font-size:1rem; }
-        .carta-sub { font-size:0.76rem; color:var(--muted); }
-        .lectura-box { background:#070B12; border:1px solid rgba(212,175,55,0.35); border-radius:14px; padding:14px; font-family:'Cormorant Garamond',serif; font-size:1.15rem; line-height:1.52; color:#FAF8F5; margin:10px 0; max-height:360px; overflow-y:auto; }
-        .top-bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid rgba(212,175,55,0.28); padding-bottom:8px; margin-bottom:10px; }
-        .chat-box { background:#070B12; border:1px solid rgba(212,175,55,0.28); border-radius:12px; padding:12px; min-height:230px; max-height:340px; overflow-y:auto; display:flex; flex-direction:column; gap:9px; font-family:'Cormorant Garamond',serif; font-size:1.12rem; line-height:1.48; }
-        .msg-ia { background:#131B29; border-left:3px solid var(--gold); padding:9px 12px; border-radius:0 10px 10px 0; }
-        .msg-u { background:rgba(212,175,55,0.16); border-right:3px solid var(--gold); padding:8px 12px; border-radius:10px 0 0 10px; align-self:flex-end; color:var(--gold-l); max-width:88%; }
-        .btn-dec { background:linear-gradient(135deg,#1E1233 0%,#3B1B54 100%); border:1.5px solid var(--purple); color:#F3E8FF; border-radius:12px; padding:10px; font-weight:700; font-size:0.78rem; cursor:pointer; width:100%; margin:8px 0; }
+        .carta-fb { display:none; font-size:2.6rem; color:var(--gold); }
+        .carta-badge { font-size:0.68rem; background:rgba(212,175,55,0.16); border:1px solid var(--gold); color:var(--gold-l); padding:2px 8px; border-radius:12px; font-weight:700; }
+        .carta-nom { font-family:'Cinzel',serif; color:var(--gold-l); font-size:0.96rem; }
+        .carta-sub { font-size:0.74rem; color:var(--muted); }
+        .lectura-box { background:#070B12; border:1px solid rgba(212,175,55,0.35); border-radius:14px; padding:13px; font-family:'Cormorant Garamond',serif; font-size:1.14rem; line-height:1.5; color:#FAF8F5; margin:8px 0; max-height:350px; overflow-y:auto; }
+        .top-bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; border-bottom:1px solid rgba(212,175,55,0.28); padding-bottom:7px; margin-bottom:9px; }
+        .chat-box { background:#070B12; border:1px solid rgba(212,175,55,0.28); border-radius:12px; padding:11px; min-height:210px; max-height:320px; overflow-y:auto; display:flex; flex-direction:column; gap:8px; font-family:'Cormorant Garamond',serif; font-size:1.1rem; line-height:1.46; }
+        .msg-ia { background:#131B29; border-left:3px solid var(--gold); padding:8px 11px; border-radius:0 10px 10px 0; }
+        .msg-u { background:rgba(212,175,55,0.16); border-right:3px solid var(--gold); padding:7px 11px; border-radius:10px 0 0 10px; align-self:flex-end; color:var(--gold-l); max-width:88%; }
+        .btn-dec { background:linear-gradient(135deg,#1E1233 0%,#3B1B54 100%); border:1.5px solid var(--purple); color:#F3E8FF; border-radius:12px; padding:9px; font-weight:700; font-size:0.77rem; cursor:pointer; width:100%; margin:7px 0; }
+        .pasos-sob { display:flex; gap:5px; flex-wrap:wrap; justify-content:center; margin-bottom:9px; }
+        .btn-paso { background:#101726; border:1px solid rgba(192,132,252,0.5); color:#E9D5FF; border-radius:14px; padding:5px 9px; font-size:0.72rem; font-weight:600; cursor:pointer; }
+        .btn-paso.activo { background:#7C3AED; border-color:#E9D5FF; color:#FFF; }
+        .video-box { margin:8px 0; border-radius:12px; overflow:hidden; border:1.5px solid var(--gold); background:#000; display:none; }
+        .video-box iframe { width:100%; aspect-ratio:16/9; border:0; display:block; }
         .row-in { display:flex; gap:6px; align-items:center; margin-top:6px; }
-        .row-in input { flex:1; background:#070B12; border:1px solid rgba(212,175,55,0.45); border-radius:22px; padding:9px 13px; color:#FFF; font-size:0.88rem; outline:none; }
-        .btn-circ { background:var(--gold); border:none; color:#060910; border-radius:50%; width:38px; height:38px; font-weight:bold; cursor:pointer; flex-shrink:0; }
+        .row-in input { flex:1; background:#070B12; border:1px solid rgba(212,175,55,0.45); border-radius:22px; padding:9px 12px; color:#FFF; font-size:0.86rem; outline:none; }
+        .btn-circ { background:var(--gold); border:none; color:#060910; border-radius:50%; width:36px; height:36px; font-weight:bold; cursor:pointer; flex-shrink:0; }
         .btn-circ.rec { background:#DC2626; color:#FFF; }
-        footer { text-align:center; padding:12px 10px; background:#030407; color:#64748B; font-size:0.75rem; border-top:1px solid rgba(212,175,55,0.2); }
+        .contador-badge { display:inline-flex; align-items:center; gap:7px; background:#0C111B; padding:5px 14px; border-radius:20px; border:1px solid var(--gold); color:var(--gold-l); font-size:0.78rem; font-weight:700; margin-top:8px; }
+        .contador-num { background:var(--gold); color:#060910; padding:1px 8px; border-radius:10px; }
+        footer { text-align:center; padding:12px 10px; background:#030407; color:#64748B; font-size:0.74rem; border-top:1px solid rgba(212,175,55,0.2); }
     </style>
 </head><body>
     <header>
         <h1 class="h-brand">AURIONCARE</h1>
-        <div class="h-sub">Tarot Terapéutico de la Conciencia Pura • Actualización Soberana</div>
+        <div class="h-sub">Tarot Terapéutico del «YO SOY» • Actualización Soberana</div>
     </header>
-
     <div class="container">
-
-        <!-- ETAPA 1: COORDENADAS COMPLETAS Y CONSULTA -->
         <div id="paso-entrada" class="panel">
             <h2 class="titulo-sec">✨ Portal de Lectura Terapéutica</h2>
-            <p class="sub-sec">Ingresa tus coordenadas completas para realizar tu tirada de autoconocimiento y abrir 1 sesión en tu Libro guía.</p>
-
+            <p class="sub-sec">Ingresa tus coordenadas completas para activar tu lectura desde el YO SOY y abrir 1 sesión en tu Libro.</p>
             <div class="grid-form">
                 <div class="fg"><label>Nombre Completo *</label><input type="text" id="inNombre" placeholder="Ej: María Pérez Rojas"></div>
                 <div class="fg"><label>Fecha de Nacimiento *</label><input type="date" id="inFecha"></div>
@@ -73,152 +77,106 @@
                         <option value="Paz y Propósito">🕊️ Paz Interior / Propósito</option>
                     </select>
                 </div>
-                <div class="fg"><label>Voz del Santuario</label>
+                <div class="fg"><label>Voz de tu Conciencia Pura</label>
                     <select id="inVoz">
                         <option value="femenino">👩 Voz Femenina (Paloma • Neutra)</option>
                         <option value="masculino">👨 Voz Masculina (Alonso • Neutro)</option>
                     </select>
                 </div>
             </div>
-
-            <div class="fg" style="margin-top:10px;">
+            <div class="fg" style="margin-top:9px;">
                 <label>¿Qué estás viviendo hoy en la 3D o qué deseas consultar? *</label>
                 <div class="row-in" style="margin-top:2px;">
-                    <textarea id="inPregunta" placeholder="Cuéntame lo que ocurre hoy (ej: Tengo problemas económicos intermitentes, o angustia...)"></textarea>
-                    <button type="button" id="btnMicIni" class="btn-circ" onclick="toggleMicPregunta()" title="Dictar por voz">🎙️</button>
+                    <textarea id="inPregunta" placeholder="Cuéntame lo que ocurre hoy (ej: problemas económicos intermitentes, angustia...)"></textarea>
+                    <button type="button" id="btnMicIni" class="btn-circ" onclick="toggleMicPregunta()" title="Dictar">🎙️</button>
                 </div>
             </div>
-
-            <button type="button" class="btn-gold" onclick="realizarTirada()">🔮 SACAR MIS CARTAS E INICIAR SESIÓN</button>
-
-            <div class="aviso-etico">
-                Herramienta simbólica de autoconocimiento y orientación consciente (creada por Sol Sánchez). No predice el futuro, no garantiza resultados materiales ni reemplaza atención médica, psicológica o financiera.
-            </div>
+            <button type="button" class="btn-gold" onclick="realizarTirada()">🔮 SACAR MIS CARTAS DESDE EL «YO SOY»</button>
+            <div class="aviso-etico">Herramienta simbólica de autoconocimiento y actualización consciente (creada por Sol Sánchez). No predice el futuro, no garantiza resultados ni reemplaza atención médica, psicológica o financiera.</div>
         </div>
 
-        <!-- ETAPA 2: LECTURA DE LA 3D + CARTA DE ENSEÑANZA + ACTUALIZACIÓN SOBERANA -->
         <div id="paso-lectura" class="panel" style="display:none;">
             <div class="top-bar">
-                <span id="estadoTarot" style="font-size:0.8rem;color:var(--gold-l);font-weight:600;">🟢 Lectura Viva</span>
-                <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                    <button type="button" class="btn-sec on" id="btnVozGlobal" onclick="toggleVozGlobal()">🔊 Voz Activa</button>
+                <span id="estadoTarot" style="font-size:0.78rem;color:var(--gold-l);font-weight:600;">🟢 Conciencia Activa</span>
+                <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                    <button type="button" class="btn-sec on" id="btnVozGlobal" onclick="toggleVozGlobal()">🔊 Voz</button>
                     <button type="button" class="btn-sec" onclick="exportarPDF()">📄 PDF</button>
-                    <button type="button" class="btn-sec" onclick="nuevaConsulta()">↩️ Nueva Tirada</button>
+                    <button type="button" class="btn-sec" onclick="nuevaConsulta()">↩️ Nueva</button>
                 </div>
             </div>
-
             <div class="spread">
                 <div class="carta-card">
                     <span class="carta-badge">1. TU GUION EN LA 3D</span>
-                    <div class="carta-img-box">
-                        <img id="imgArcano" src="" alt="Arcano 3D" onerror="this.style.display='none';document.getElementById('fbArcano').style.display='block';">
-                        <div id="fbArcano" class="carta-fb"><i class="fa-solid fa-eye"></i></div>
-                    </div>
+                    <div class="carta-img-box"><img id="imgArcano" src="" alt="Arcano 3D"><div id="fbArcano" class="carta-fb"><i class="fa-solid fa-eye"></i></div></div>
                     <div class="carta-nom" id="lblArcanoTit">Arcano</div>
-                    <div class="carta-sub" id="lblArcanoSub">Lo que hoy sostienes en la 3D</div>
+                    <div class="carta-sub">Lo que el software 3D sostiene hoy</div>
                 </div>
-
                 <div class="carta-card">
-                    <span class="carta-badge">2. ENSEÑANZA &amp; CONCIENCIA PURA</span>
-                    <div class="carta-img-box">
-                        <img id="imgEnsenanza" src="" alt="Carta de Enseñanza" onerror="this.style.display='none';document.getElementById('fbEnsenanza').style.display='block';">
-                        <div id="fbEnsenanza" class="carta-fb"><i class="fa-solid fa-sun"></i></div>
-                    </div>
+                    <span class="carta-badge">2. ENSEÑANZA DEL «YO SOY»</span>
+                    <div class="carta-img-box"><img id="imgEnsenanza" src="" alt="Enseñanza"><div id="fbEnsenanza" class="carta-fb"><i class="fa-solid fa-sun"></i></div></div>
                     <div class="carta-nom" id="lblEnsTit">Enseñanza</div>
-                    <div class="carta-sub" id="lblEnsSub">Camino de salida y Actualización Soberana</div>
+                    <div class="carta-sub">Actualización desde tu Conciencia Pura</div>
                 </div>
             </div>
-
-            <div class="lectura-box" id="lecturaTextoBox">✨ Preparando tu lectura personalizada...</div>
-
+            <div class="lectura-box" id="lecturaTextoBox">✨ Escuchando al YO SOY...</div>
             <button type="button" id="btnAbrirLibroSesion" class="btn-gold" onclick="abrirSesionLibro()">📖 ABRIR 1 SESIÓN EN EL LIBRO RECOMENDADO</button>
+            <button type="button" class="btn-sob" onclick="abrirSoberana()">⚡ ACTUALIZACIÓN SOBERANA (PUERTA DEL ORIGEN • DESDE EL YO SOY)</button>
         </div>
 
-        <!-- ETAPA 3: 1 SESIÓN EN EL LIBRO ASIGNADO + DECRETO + PDF -->
         <div id="paso-libro" class="panel" style="display:none;">
             <div class="top-bar">
-                <span id="lblLibroEstado" style="font-size:0.8rem;color:var(--gold-l);font-weight:600;">📖 1 Sesión Activa: <strong id="lblLibroNombre">El Observador</strong></span>
-                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <span id="lblLibroEstado" style="font-size:0.78rem;color:var(--gold-l);font-weight:600;">📖 1 Sesión: <strong id="lblLibroNombre">El Observador</strong></span>
+                <div style="display:flex;gap:5px;flex-wrap:wrap;">
                     <button type="button" class="btn-sec on" id="btnVozLibro" onclick="toggleVozGlobal()">🔊 Voz</button>
-                    <button type="button" class="btn-sec" onclick="exportarPDF()">📄 Guardar PDF</button>
+                    <button type="button" class="btn-sec" onclick="exportarPDF()">📄 PDF</button>
                     <button type="button" class="btn-sec" onclick="exportarTXT()">📥 .TXT</button>
-                    <button type="button" class="btn-sec" onclick="volverALectura()">🃏 Ver Cartas</button>
+                    <button type="button" class="btn-sec" onclick="volverALectura()">🃏 Cartas</button>
                 </div>
             </div>
-
             <div class="chat-box" id="libroChatBox"></div>
-
-            <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px;">
-                <button type="button" class="btn-sec" onclick="herramientaLibro('luz')">🕊️ Luz en la Placa Madre</button>
-                <button type="button" class="btn-sec" onclick="herramientaLibro('unigen')">🧬 Borrar Genes / Unigen</button>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-top:8px;">
+                <button type="button" class="btn-sec" onclick="herramientaLibro('luz')">🕊️ Luz en Placa Madre</button>
+                <button type="button" class="btn-sec" onclick="herramientaLibro('unigen')">🧬 Despertar Unigen</button>
+                <button type="button" class="btn-sec" onclick="abrirSoberana()">⚡ Actualización Soberana</button>
             </div>
-
-            <div class="fg" style="margin-top:8px;">
-                <label>✍️ Bitácora: Nombra la imagen 3D que hoy sueltas:</label>
-                <input type="text" id="txtBitacora" placeholder="Ej: Suelto el miedo a la falta económica...">
+            <div class="fg" style="margin-top:7px;">
+                <label>✍️ Bitácora: Nombra el guion 3D que hoy sueltas:</label>
+                <input type="text" id="txtBitacora" placeholder="Ej: Suelto la creencia de carencia...">
             </div>
-
-            <button type="button" class="btn-dec" onclick="decretarSoberano()">
-                👑 DECRETAR: «¡Te quito toda realidad! Limpio mi placa madre a 0-0, instalo la Norma a c² y despierto mi Conciencia Pura»
-            </button>
-
+            <button type="button" class="btn-dec" onclick="decretarSoberano()">👑 YO SOY DECRETANDO: «¡Te quito toda realidad! Limpio mi placa madre a 0-0 e instalo la Norma a c²»</button>
             <div class="row-in">
                 <button type="button" id="btnMicLibro" class="btn-circ" onclick="toggleMicLibro()">🎙️</button>
-                <input type="text" id="inLibroMsg" placeholder="Conversa con tu Libro guía..." onkeypress="if(event.key==='Enter') enviarMensajeLibro()">
+                <input type="text" id="inLibroMsg" placeholder="Conversa con tu Libro desde el YO SOY..." onkeypress="if(event.key==='Enter') enviarMensajeLibro()">
                 <button type="button" class="btn-circ" onclick="enviarMensajeLibro()">➤</button>
             </div>
         </div>
 
+        <div id="paso-soberana" class="panel" style="display:none;">
+            <div class="top-bar">
+                <span style="font-size:0.8rem;color:#E9D5FF;font-weight:700;">⚡ Actualización Soberana • Personalidad Impersonal (YO SOY)</span>
+                <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                    <button type="button" class="btn-sec" onclick="exportarPDF()">📄 PDF</button>
+                    <button type="button" class="btn-sec" onclick="volverALectura()">🃏 Cartas</button>
+                </div>
+            </div>
+            <p class="sub-sec" style="margin-bottom:8px;">Inicia siempre en <strong>1. Puerta del Origen</strong> y cierra en <strong>8. Liberación Soberana</strong> (hablando en Primera Persona desde el <strong>YO SOY</strong>):</p>
+            <div class="pasos-sob" id="listaPasosSoberana"></div>
+            <div class="video-box" id="cajaVideoWeb"><iframe id="iframeVideoWeb" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+            <div class="chat-box" id="sobChatBox"></div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px;">
+                <button type="button" class="btn-sec" onclick="toggleVideoWeb()">🎥 Video Presentación (Web)</button>
+                <a href="https://t.me/SoberanasNatureBot" target="_blank" class="btn-sec">🎬 Ver Videos en Telegram (@SoberanasNatureBot)</a>
+                <button type="button" class="btn-sec" onclick="abrirSesionLibro()">📖 Ir al Libro</button>
+            </div>
+            <div class="row-in">
+                <button type="button" id="btnMicSob" class="btn-circ" onclick="toggleMicSob()">🎙️</button>
+                <input type="text" id="inSobMsg" placeholder="Habla desde el YO SOY con Leo Impersonal..." onkeypress="if(event.key==='Enter') enviarMensajeSob()">
+                <button type="button" class="btn-circ" onclick="enviarMensajeSob()">➤</button>
+            </div>
+        </div>
     </div>
 
     <footer>
-        <p>&copy; 2026 AURIONCARE &bull; Tarot Terapéutico de la Conciencia Pura &bull; Creado por Sol Sánchez</p>
-    </footer><script>
-const LEO_BASE = "https://leo-maestro-7q4s.onrender.com";
-const ENDPOINT_CHAT = LEO_BASE + "/api/chat";
-const ENDPOINT_TTS = LEO_BASE + "/api/tts";
-const RAW_IMG = "https://raw.githubusercontent.com/terapiasol-ai/Aurioncare-cuantico/main/";
-const TELEGRAM_ID = "5413326791";
-
-if (window.Telegram && window.Telegram.WebApp) {
-    try { window.Telegram.WebApp.ready(); window.Telegram.WebApp.expand(); } catch (e) {}
-}
-
-const TOMOS = {
-    "registros-akashicos": { titulo: "Tomo I: Registros Akáshicos y Libro del Alma", foco: "observar emociones de supervivencia, borrar memoria genética distorsionada y despertar al Unigen" },
-    "votos-pobreza": { titulo: "Tomo II: Votos de Pobreza y Carencia", foco: "desmenuzar creencias de escasez, culpa o deuda con las 3 preguntas: ¿Qué es esto? ¿De dónde viene? ¿A qué pertenece?" },
-    "bloqueos-dinero": { titulo: "Tomo III: Abundancia y Bloqueos de Dinero en Punto Cero", foco: "disolver el esfuerzo doloroso y abrir la provisión natural en el Punto Cero" },
-    "sanacion-ancestral": { titulo: "Tomo IV: Desprogramación Subconsciente y Sombra", foco: "soltar lealtades familiares invisibles y transformar heridas heredadas en luz" },
-    "manual-observador": { titulo: "Tomo V: El Manual del Observador", foco: "salirse de la escena 3D como testigo despierto y declarar: No pertenezco a este programa" }
-};
-
-const ARCANOS = [
-    { num: 0, nom: "0 • El Salto Consciente (El Loco)", img: "1796504911047.jpg", g3d: "incertidumbre, miedo a lo nuevo o impulso de huir buscando seguridad afuera", tomo: "manual-observador" },
-    { num: 1, nom: "I • El Creador Consciente (El Mago)", img: "1796517407599.jpg", g3d: "sentir que todo depende del esfuerzo mental, control o apariencia externa", tomo: "manual-observador" },
-    { num: 2, nom: "II • El Silencio Interior (La Papisa)", img: "1796482401981.jpg", g3d: "callar dolores o secretos heredados por temor, sintiendo distancia o soledad", tomo: "registros-akashicos" },
-    { num: 3, nom: "III • La Abundancia Viva (La Emperatriz)", img: "1796482607598.jpg", g3d: "vibrar en privación, culpa al disfrutar o cargar con todos olvidándose de sí", tomo: "bloqueos-dinero" },
-    { num: 4, nom: "IV • El Eje Soberano (El Emperador)", img: "1796586527081.jpg", g3d: "rigidez, miedo a perder el control o murallas de autodefensa", tomo: "manual-observador" },
-    { num: 5, nom: "V • La Verdad sin Ataduras (El Papa)", img: "1796482723687.jpg", g3d: "culpa heredada, deber ser, dogmas y antiguos votos de carencia", tomo: "votos-pobreza" },
-    { num: 6, nom: "VI • La Elección del Corazón (Los Enamorados)", img: "1796505138258.jpg", g3d: "duda constante, división interna y miedo a elegir desde la paz propia", tomo: "sanacion-ancestral" },
-    { num: 7, nom: "VII • La Dirección Viva (El Carro)", img: "1796507012856.jpg", g3d: "lucha forzada, evasión o sentirse en batalla constante con el entorno", tomo: "manual-observador" },
-    { num: 8, nom: "VIII • La Fortaleza Serena (La Fuerza)", img: "1796482878218.jpg", g3d: "resistir desde el aguante duro y la tensión en vez de la calma interior", tomo: "sanacion-ancestral" },
-    { num: 9, nom: "IX • La Luz Interior (El Ermitaño)", img: "1796482918201.jpg", g3d: "aislamiento aprendido y cargar preocupaciones en silencio", tomo: "registros-akashicos" },
-    { num: 10, nom: "X • El Centro Quieto (La Rueda)", img: "1796482965165.jpg", g3d: "altibajos económicos o emocionales e identificarse con la inestabilidad externa", tomo: "bloqueos-dinero" },
-    { num: 11, nom: "XI • El Equilibrio sin Culpa (La Justicia)", img: "1796507039494.jpg", g3d: "autojuicio severo y creencia de deuda o castigo pendiente", tomo: "votos-pobreza" },
-    { num: 12, nom: "XII • Mirar de Nuevo (El Colgado)", img: "1796483298272.jpg", g3d: "sensación de parálisis, sacrificio o esperar aprobación externa", tomo: "votos-pobreza" },
-    { num: 13, nom: "XIII • Soltar lo Viejo (La Transformación)", img: "1796483362016.jpg", g3d: "miedo profundo a los cambios, finales o soltar etapas cumplidas", tomo: "registros-akashicos" },
-    { num: 14, nom: "XIV • La Armonía Viva (La Templanza)", img: "1796483719154.jpg", g3d: "desgaste intentando conciliar extremos en lugar de volver al eje", tomo: "manual-observador" },
-    { num: 15, nom: "XV • Romper Cadenas (Las Ataduras)", img: "1796504896697.jpg", g3d: "apego a la escasez, miedo o dependencia emocional en la 3D", tomo: "votos-pobreza" },
-    { num: 16, nom: "XVI • Caída de la Ilusión (La Torre)", img: "1796507233373.jpg", g3d: "temor al derrumbe de seguridades materiales o creencias rígidas", tomo: "bloqueos-dinero" },
-    { num: 17, nom: "XVII • La Claridad Presente (La Estrella)", img: "1796507200072.jpg", g3d: "sentir que la paz o provisión siempre están lejos en el futuro", tomo: "bloqueos-dinero" },
-    { num: 18, nom: "XVIII • Disolver la Niebla (La Luna)", img: "1796507209599.jpg", g3d: "confusión emocional, temores subconscientes y sombra no observada", tomo: "sanacion-ancestral" },
-    { num: 19, nom: "XIX • El Brillo Propio (El Sol)", img: "1796507217764.jpg", g3d: "buscar validación externa o esconder la propia luz por timidez", tomo: "registros-akashicos" },
-    { num: 20, nom: "XX • El Llamado Despierto (El Juicio)", img: "1796507284675.jpg", g3d: "cargar culpas del pasado en vez de escuchar el llamado a renovarse", tomo: "sanacion-ancestral" },
-    { num: 21, nom: "XXI • La Totalidad (El Mundo)", img: "1796517423910.jpg", g3d: "creer que aún falta algo externo para sentirse completo y en paz", tomo: "manual-observador" }
-];
-
-const ENSENANZAS = [
-    { nom: "Placa Madre", img: "1796482015971.jpg", desc: "Limpia tu columna vertebral y línea media con la luz del corazón, borra distorsiones a 0-0 e instala la Norma a c²." },
-    { nom: "Desidentificación", img: "1796482036346.jpg", desc: "Esa imagen de falta o angustia no te pertenece; retírale realidad declarando: ¡Te quito toda realidad!" },
-    { nom: "El Observador", img: "1796505457644.jpg", desc: "Mira la escena 3D como testigo sereno sin alimentarla con miedo; así se trasladan las montañas mentales." },
-    { nom: "El Alquimista", img: "17965054
+        <p>&copy; 2026 AURIONCARE &bull; Tarot Terapéutico &amp; Actualización Soberana &bull; Creado por Sol Sánchez</p>
+        <div class="contador-badge"><span>👁️ Visitas &amp; Sesiones:</span><span class="contador-num" id="contadorTarot">108</span></div>
+    </footer>
