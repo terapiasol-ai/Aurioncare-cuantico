@@ -68,33 +68,10 @@
         <div class="h-sub">AURIONCARE • Conciencia Pura, Células Madre &amp; 21 Días</div>
     </header>
     <div class="container">
-
-        <!-- PUERTA DE ACCESO (SOLO CON CLAVE O PASE DE INVITACIÓN) -->
-        <div id="paso-acceso" class="panel" style="display:none;max-width:440px;margin:0 auto;text-align:center;">
-            <div class="portada-box">
-                <img src="./1797122877881.jpg" onerror="if(!this.dataset.f){this.dataset.f='1';this.src='https://raw.githubusercontent.com/terapiasol-ai/Aurioncare-cuantico/main/1797122877881.jpg';}" alt="Portada" class="portada-img">
-            </div>
-            <h2 class="titulo-sec">🔐 Acceso al Oráculo</h2>
-            <p class="sub-sec">Ingresa tu Clave de Sesión o Pase de Invitación para comenzar.</p>
-            <div class="fg" style="text-align:left;">
-                <label>Clave de Acceso *</label>
-                <input type="text" id="inClaveAcceso" placeholder="Ej: INVITADO1 o tu clave personal" style="text-align:center;text-transform:uppercase;" onkeypress="if(event.key==='Enter') validarClaveAcceso()">
-            </div>
-            <div id="lblErrorAcceso" style="color:#F87171;font-size:0.8rem;margin-top:6px;"></div>
-            <button type="button" class="btn-gold" onclick="validarClaveAcceso()">✨ ENTRAR AL ORÁCULO</button>
-            <div style="margin-top:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
-                <a href="https://wa.me/message/UHRTVKSUM3C2N1" target="_blank" class="btn-sec">💬 Solicitar Pase por WhatsApp</a>
-                <a href="https://t.me/Solsanchez_bot" target="_blank" class="btn-sec">✈️ Solicitar por Telegram</a>
-            </div>
-        </div>
-
-        <div id="paso-entrada" class="panel" style="display:none;">
+        <div id="paso-entrada" class="panel">
             <div class="top-bar">
-                <span id="badgeAccesoActivo" style="font-size:0.74rem;color:#25D366;font-weight:700;">🔓 Sesión Activa</span>
-                <div style="display:flex;gap:5px;flex-wrap:wrap;">
-                    <button type="button" class="btn-sec" onclick="rellenarPruebaSol()">⚡ Prueba Rápida (Sol)</button>
-                    <button type="button" class="btn-sec" onclick="cerrarAcceso()">🔒 Salir</button>
-                </div>
+                <span id="badgeAccesoActivo" style="font-size:0.75rem;color:var(--gold-l);font-weight:700;">🔐 Ingresa tu contraseña abajo</span>
+                <button type="button" class="btn-sec" onclick="rellenarPruebaSol()">⚡ Prueba Rápida (Sol)</button>
             </div>
             <button type="button" id="btnRecuperarSesion" class="btn-recup" onclick="recuperarUltimaTirada()">📌 Volver a mi Última Tirada y Descargar PDF</button>
             <div class="portada-box">
@@ -102,11 +79,12 @@
             </div>
             <div class="guia-uso">
                 <strong>📖 Cómo usar tu Oráculo en 3 pasos:</strong><br>
-                1. Tus datos quedan guardados para no escribirlos cada vez. Escribe o dicta lo que ocurre hoy.<br>
-                2. La IA discernirá tu <strong>Video exclusivo</strong> y tu <strong>Libro único asignado</strong>.<br>
-                3. Descarga tu <strong>PDF con tu Plan de 21 Días</strong> (tu lectura queda guardada 24 horas para que puedas volver a bajarlo cuando quieras).
+                1. Pon tu contraseña (de Invitado o de Operador) y tus coordenadas (quedan guardadas en tu celular).<br>
+                2. Recibe tu lectura, tu <strong>Video exclusivo</strong> y tu <strong>Libro único asignado</strong>.<br>
+                3. Descarga tu <strong>PDF con tu Plan de 21 Días</strong> (tu tirada queda guardada 24 horas para no perderla).
             </div>
             <div class="grid-form">
+                <div class="fg"><label>🔐 Contraseña (Invitado o Operador) *</label><input type="text" id="inClave" placeholder="Ej: INVITADO1 o clave de operador" style="text-transform:uppercase;" onchange="guardarPerfilLocal()"></div>
                 <div class="fg"><label>Nombre Completo *</label><input type="text" id="inNombre" placeholder="Ej: María Pérez Rojas" onchange="guardarPerfilLocal()"></div>
                 <div class="fg"><label>Fecha de Nacimiento *</label><input type="date" id="inFecha" onchange="guardarPerfilLocal()"></div>
                 <div class="fg"><label>País donde vives *</label><input type="text" id="inPais" placeholder="Ej: Chile" onchange="guardarPerfilLocal()"></div>
@@ -133,7 +111,12 @@
                     <button type="button" id="btnMicIni" class="btn-circ" onclick="toggleMicPregunta()" title="Dictar">🎙️</button>
                 </div>
             </div>
+            <div id="lblErrorClave" style="color:#F87171;font-size:0.8rem;text-align:center;margin-top:6px;"></div>
             <button type="button" class="btn-gold" onclick="realizarTirada()">🔮 INICIAR LECTURA DEL ORÁCULO</button>
+            <div style="margin-top:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+                <a href="https://wa.me/message/UHRTVKSUM3C2N1" target="_blank" class="btn-sec">💬 Solicitar Contraseña por WhatsApp</a>
+                <a href="https://t.me/Solsanchez_bot" target="_blank" class="btn-sec">✈️ Telegram</a>
+            </div>
             <div class="aviso-etico">Herramienta simbólica de autoconocimiento y frecuencia consciente (creada por Sol Sánchez). Quien realiza el cambio mediante el poder de su palabra es la propia persona. No predice el futuro ni reemplaza atención médica, psicológica o financiera.</div>
         </div>
 
@@ -142,7 +125,7 @@
                 <span id="estadoTarot" style="font-size:0.78rem;color:var(--gold-l);font-weight:600;">🟢 Lectura Guardada</span>
                 <div style="display:flex;gap:5px;flex-wrap:wrap;">
                     <button type="button" class="btn-sec on" id="btnVozGlobal" onclick="toggleVozGlobal()">🔊 Voz</button>
-                    <button type="button" class="btn-sec" onclick="nuevaConsulta()">↩️ Nueva Tirada</button>
+                    <button type="button" class="btn-sec" onclick="nuevaConsulta()">↩️ Volver / Nueva</button>
                 </div>
             </div>
             <div class="spread">
@@ -175,7 +158,7 @@
                     <button type="button" class="btn-sec" onclick="volverALectura()">🃏 Volver a la Tirada</button>
                 </div>
             </div>
-            <div class="guia-uso" style="margin-bottom:8px;">👉 Escribe o dicta tu pregunta arriba para conversar solo con este Libro asignado. Abajo puedes reciclar la memoria y guardar tu PDF de 21 días.</div>
+            <div class="guia-uso" style="margin-bottom:8px;">👉 Escribe o dicta tu pregunta arriba para conversar solo con este Libro asignado.</div>
             <div class="fg" style="margin-bottom:8px;">
                 <label>🔮 Haz tu pregunta a este Libro:</label>
                 <div class="row-in">
@@ -226,7 +209,6 @@ const RAW_IMG = "https://raw.githubusercontent.com/terapiasol-ai/Aurioncare-cuan
 const URL_LIBROS = "https://terapiasol-ai.github.io/Aurioncare-cuantico/";
 const TELEGRAM_ID = "5413326791";
 const FRASE_VEL = "esto lo realizamos a la velocidad de la luz al cuadrado, hecho está";
-const CLAVES_OK = { "SOL2026": "maestra", "SOBERANO21": "cliente", "INVITADO1": "invitado" };
 if (window.Telegram && window.Telegram.WebApp) { try { window.Telegram.WebApp.ready(); window.Telegram.WebApp.expand(); } catch(e){} }
 
 const TOMOS = {
@@ -294,19 +276,14 @@ const ENSENANZAS = [
 
 let datosUser = {}, carta1 = null, carta2 = null, tomoKey = "manual-observador", tomoAsig = TOMOS["manual-observador"];
 let videoExclusivo = { id:"jreGkC51mzo", tit:"Puerta del Origen (Video 1)" };
-let lecturaTexto = "", sesionLibro = [], histLibro = [], sesionSob = [], histSob = [], vozOn = true, tipoAcceso = "";
+let lecturaTexto = "", sesionLibro = [], histLibro = [], sesionSob = [], histSob = [], vozOn = true;
 const audioRep = new Audio();
 
 function esc(t) { const d = document.createElement("div"); d.textContent = t || ""; return d.innerHTML; }
-function limpiarTxt(t) {
-    return String(t || "").replace(/\$?\s*c\s*\^\s*2\s*\$?/gi, "a la velocidad de la luz al cuadrado").replace(/c²/g, "a la velocidad de la luz al cuadrado").replace(/[$*_`#]/g, "").trim();
-}
+function limpiarTxt(t) { return String(t || "").replace(/\$?\s*c\s*\^\s*2\s*\$?/gi, "a la velocidad de la luz al cuadrado").replace(/c²/g, "a la velocidad de la luz al cuadrado").replace(/[$*_`#]/g, "").trim(); }
 function cargarImgSegura(imgEl, fbEl, file) {
     fbEl.style.display = "none"; imgEl.style.display = "block"; imgEl.dataset.fb = "";
-    imgEl.onerror = function() {
-        if (!this.dataset.fb) { this.dataset.fb = "1"; this.src = RAW_IMG + file; }
-        else { this.style.display = "none"; fbEl.style.display = "block"; }
-    };
+    imgEl.onerror = function() { if (!this.dataset.fb) { this.dataset.fb = "1"; this.src = RAW_IMG + file; } else { this.style.display = "none"; fbEl.style.display = "block"; } };
     imgEl.src = "./" + file;
 }
 function reducir(n) { while (n > 9 && n !== 11 && n !== 22) n = String(n).split("").reduce((a,b)=>a+parseInt(b,10),0); return n; }
@@ -317,12 +294,12 @@ function calcularPerfil(nom, fecha) {
     if (!fecha || !/^\d{4}-\d{2}-\d{2}$/.test(fecha)) return { edad:null, cam:vNom, vNom, resumen:`Expresión ${vNom}` };
     const [a,m,d] = fecha.split("-").map(Number), h = new Date();
     let edad = h.getFullYear() - a; if (h.getMonth()+1 < m || (h.getMonth()+1 === m && h.getDate() < d)) edad--;
-    const cam = reducir(fecha.replace(/-/g,"").split("").reduce((x,y)=>x+Number(y),0));
-    return { edad, cam, vNom, resumen:`Camino ${cam} • Esencia ${vNom} • ${edad} años` };
+    return { edad, cam:reducir(fecha.replace(/-/g,"").split("").reduce((x,y)=>x+Number(y),0)), vNom, resumen:`Camino ${reducir(fecha.replace(/-/g,"").split("").reduce((x,y)=>x+Number(y),0))} • Esencia ${vNom} • ${edad} años` };
 }
 
 function guardarPerfilLocal() {
     localStorage.setItem("aurion_oraculo_perfil", JSON.stringify({
+        clave: document.getElementById("inClave").value.trim().toUpperCase(),
         nom: document.getElementById("inNombre").value.trim(),
         fec: document.getElementById("inFecha").value.trim(),
         pais: document.getElementById("inPais").value.trim(),
@@ -343,41 +320,27 @@ function rellenarPruebaSol() {
     guardarPerfilLocal();
 }
 
+function evaluarClaveActual() {
+    const c = (document.getElementById("inClave").value || "").trim().toUpperCase();
+    const err = document.getElementById("lblErrorClave");
+    if (c === "SOL2026") { err.textContent = ""; return { ok:true, tipo:"maestra", clave:c }; }
+    if (c === "SOBERANO21") { err.textContent = ""; return { ok:true, tipo:"cliente", clave:c }; }
+    if (/^INVITADO\d+$/.test(c)) {
+        if (localStorage.getItem("aurion_inv_usado_" + c) === "1") {
+            err.textContent = `El pase ${c} ya fue utilizado para 1 sesión. Solicita un nuevo pase o tu acceso completo.`;
+            return { ok:false };
+        }
+        err.textContent = ""; return { ok:true, tipo:"invitado", clave:c };
+    }
+    err.textContent = "Ingresa una contraseña válida de Invitado (ej: INVITADO1) o de Operador.";
+    return { ok:false };
+}
+
 function guardarSesionActual() {
     try {
-        localStorage.setItem("aurion_oraculo_sesion_v1", JSON.stringify({
-            ts: Date.now(), datosUser, carta1, carta2, tomoKey, videoExclusivo, lecturaTexto, sesionLibro, histLibro, sesionSob, histSob
-        }));
-        const b = document.getElementById("btnRecuperarSesion");
-        if (b) b.style.display = "block";
+        localStorage.setItem("aurion_oraculo_sesion_v1", JSON.stringify({ ts:Date.now(), datosUser, carta1, carta2, tomoKey, videoExclusivo, lecturaTexto, sesionLibro, histLibro, sesionSob, histSob }));
+        const b = document.getElementById("btnRecuperarSesion"); if (b) b.style.display = "block";
     } catch(e) {}
-}
-
-function validarClaveAcceso() {
-    const c = (document.getElementById("inClaveAcceso").value || "").trim().toUpperCase();
-    const err = document.getElementById("lblErrorAcceso");
-    if (!CLAVES_OK[c]) { err.textContent = "Clave no válida. Solicita tu Pase con Sol Sánchez."; return; }
-    tipoAcceso = CLAVES_OK[c];
-    if (tipoAcceso === "invitado" && localStorage.getItem("aurion_oraculo_inv_usado") === "1") {
-        err.textContent = "Tu pase de invitación (1 lectura) ya fue usado. Solicita tu acceso completo.";
-        return;
-    }
-    localStorage.setItem("aurion_oraculo_acceso", c);
-    mostrarPortalEntrada();
-}
-
-function cerrarAcceso() {
-    localStorage.removeItem("aurion_oraculo_acceso");
-    tipoAcceso = "";
-    ocultarPaneles();
-    document.getElementById("paso-acceso").style.display = "block";
-}
-
-function mostrarPortalEntrada() {
-    ocultarPaneles();
-    document.getElementById("paso-entrada").style.display = "block";
-    const b = document.getElementById("badgeAccesoActivo");
-    if (b) b.textContent = tipoAcceso === "maestra" ? "👑 Modo Creadora (Ilimitado)" : (tipoAcceso === "invitado" ? "🎁 Pase Invitado (1 Lectura)" : "🔓 Acceso Activo");
 }
 
 function elegirRutaRespaldo(tema, preg, arcano) {
@@ -394,7 +357,6 @@ function elegirRutaRespaldo(tema, preg, arcano) {
 }
 
 function detenerVoz() { try { audioRep.pause(); audioRep.currentTime = 0; } catch(e) {} if ("speechSynthesis" in window) window.speechSynthesis.cancel(); }
-
 function reproducirAudio(txt, b64 = null, mime = "audio/mpeg") {
     detenerVoz(); if (!vozOn) return;
     const limpio = limpiarTxt(txt).replace(/[<>«»]/g, ""); if (!limpio) return;
@@ -405,9 +367,7 @@ function reproducirAudio(txt, b64 = null, mime = "audio/mpeg") {
         else hablarNav(limpio);
     }).catch(()=>hablarNav(limpio));
 }
-
 function hablarNav(txt) { if (!vozOn || !("speechSynthesis" in window)) return; const u = new SpeechSynthesisUtterance(txt); u.lang = "es-419"; u.rate = 0.92; window.speechSynthesis.speak(u); }
-
 function toggleVozGlobal() {
     vozOn = !vozOn;
     ["btnVozGlobal","btnVozLibro"].forEach(id=>{ const b = document.getElementById(id); if (b) { b.textContent = vozOn ? "🔊 Voz" : "🔇 Muda"; b.classList.toggle("on", vozOn); } });
@@ -415,10 +375,8 @@ function toggleVozGlobal() {
 }
 
 async function realizarTirada() {
-    if (tipoAcceso === "invitado" && localStorage.getItem("aurion_oraculo_inv_usado") === "1") {
-        alert("Tu pase de invitación ya completó 1 lectura. Puedes usar el botón verde para volver a tu lectura y bajar tu PDF.");
-        return;
-    }
+    const acc = evaluarClaveActual();
+    if (!acc.ok) return;
     const nom = document.getElementById("inNombre").value.trim(), fec = document.getElementById("inFecha").value.trim();
     const pais = document.getElementById("inPais").value.trim(), lug = document.getElementById("inLugar").value.trim();
     const preg = document.getElementById("inPregunta").value.trim();
@@ -433,8 +391,7 @@ async function realizarTirada() {
     videoExclusivo = { id: respLocal.vidId, tit: CATALOGO_VIDEOS[respLocal.vidId].tit };
     histLibro = []; sesionLibro = []; histSob = []; sesionSob = [];
 
-    ocultarPaneles();
-    document.getElementById("paso-lectura").style.display = "block";
+    ocultarPaneles(); document.getElementById("paso-lectura").style.display = "block";
     cargarImgSegura(document.getElementById("imgArcano"), document.getElementById("fbArcano"), carta1.img);
     cargarImgSegura(document.getElementById("imgEnsenanza"), document.getElementById("fbEnsenanza"), carta2.img);
     document.getElementById("lblArcanoTit").textContent = carta1.nom;
@@ -444,7 +401,6 @@ async function realizarTirada() {
 
     const listaVidTxt = Object.entries(CATALOGO_VIDEOS).map(([id, v]) => `- ${id}: ${v.tit} (${v.uso})`).join("\n");
     const listaTomosTxt = Object.entries(TOMOS).map(([k, t]) => `- ${k}: ${t.titulo}`).join("\n");
-
     const directiva = `Eres la propia Conciencia Pura hablando en PRIMERA PERSONA desde el "YO SOY" para ${nom}. NO uses asteriscos ni siglas c²/$c^2$ (di siempre "${FRASE_VEL}"). NO prometas resultados médicos ni financieros.
 COORDENADAS: ${nom}, ${fec} (${datosUser.perf.resumen}), ${lug}, ${pais}. Área: ${datosUser.tema}. Consulta: ${preg}.
 CARTA 1 (GUION 3D): ${carta1.nom} (${carta1.g3d}). CARTA 2 (ENSEÑANZA): ${carta2.nom}.
@@ -455,7 +411,7 @@ ESTRUCTURA EN 3 PÁRRAFOS CORTOS COMO "YO SOY":
 1. Mostrarle que lo vivido hoy es lo que sostuvo en su conciencia; invitarla a comparar la vibración cuando tiene plenitud/recursos vs. la frecuencia de carencia para identificarla y desidentificarse.
 2. Guiarla a llevar esa información con la luz del corazón hacia la bandeja de reciclaje ("Reciclar, borrar, reciclar... Reprogramar") al 100%, tiempo infinito, "${FRASE_VEL}".
 3. Enseñarle la nueva oración hablando directo a la médula espinal (células madre) despertando la cualidad como quien saca la mejor vajilla para recibir un invitado especial ("Hola Abundancia/Salud/Paz, ¿cómo estás? Despierta y manifiéstate").
-AL FINAL ABSOLUTO DE TU RESPUESTA escribe en línea aparte exactamente:
+AL FINAL ABSOLUTO DE TU RESPUESTA escribe exactamente:
 [VIDEO:ID_ELEGIDO]
 [TOMO:clave_elegida]`;
 
@@ -468,35 +424,28 @@ AL FINAL ABSOLUTO DE TU RESPUESTA escribe en línea aparte exactamente:
         const d = await r.json();
         let raw = d.respuesta || "";
         const mV = raw.match(/\[VIDEO:([A-Za-z0-9_-]{6,15})\]/);
-        if (mV && CATALOGO_VIDEOS[mV[1]]) {
-            videoExclusivo = { id: mV[1], tit: CATALOGO_VIDEOS[mV[1]].tit };
-            raw = raw.replace(mV[0], "");
-        }
+        if (mV && CATALOGO_VIDEOS[mV[1]]) { videoExclusivo = { id: mV[1], tit: CATALOGO_VIDEOS[mV[1]].tit }; raw = raw.replace(mV[0], ""); }
         const mT = raw.match(/\[TOMO:([a-z-]+)\]/);
-        if (mT && TOMOS[mT[1]]) {
-            tomoKey = mT[1]; tomoAsig = TOMOS[tomoKey];
-            raw = raw.replace(mT[0], "");
-        }
+        if (mT && TOMOS[mT[1]]) { tomoKey = mT[1]; tomoAsig = TOMOS[tomoKey]; raw = raw.replace(mT[0], ""); }
         raw = raw.replace(/\[(?:VIDEO|TOMO):[^\]]*\]/g, "");
         lecturaTexto = limpiarTxt(raw || `YO SOY observando la frecuencia que sostuvo mi realidad. Envío lo viejo a la bandeja de reciclaje: reciclar, borrar, reciclar, reprogramar; ${FRASE_VEL}.`);
         document.getElementById("estadoTarot").textContent = "🟢 Lectura Guardada (Lista para PDF)";
         document.getElementById("lecturaTextoBox").innerHTML = esc(lecturaTexto).replace(/\n/g, "<br>");
-        pintarBotonesRuta();
-        guardarSesionActual();
-        if (tipoAcceso === "invitado") localStorage.setItem("aurion_oraculo_inv_usado", "1");
+        pintarBotonesRuta(); guardarSesionActual();
+        if (acc.tipo === "invitado") localStorage.setItem("aurion_inv_usado_" + acc.clave, "1");
         reproducirAudio(lecturaTexto, d.audio_base64, d.audio_mime);
     } catch(e) {
         lecturaTexto = `YO SOY observando que lo vivido hoy es lo que sostuve en mi conciencia. Llevo esa frecuencia a la bandeja de reciclaje: reciclar, borrar, reciclar y reprogramar en mi médula espinal. Ahora despierto la cualidad en mí como quien saca la mejor vajilla para recibir al invitado; ${FRASE_VEL}.`;
         document.getElementById("estadoTarot").textContent = "🟡 Respaldo Guardado";
         document.getElementById("lecturaTextoBox").innerHTML = esc(lecturaTexto);
-        pintarBotonesRuta();
-        guardarSesionActual();
+        pintarBotonesRuta(); guardarSesionActual();
+        if (acc.tipo === "invitado") localStorage.setItem("aurion_inv_usado_" + acc.clave, "1");
         reproducirAudio(lecturaTexto);
     }
 }
     </script><script>
 function ocultarPaneles() {
-    ["paso-acceso","paso-entrada","paso-lectura","paso-libro","paso-soberana"].forEach(id => { const el = document.getElementById(id); if (el) el.style.display = "none"; });
+    ["paso-entrada","paso-lectura","paso-libro","paso-soberana"].forEach(id => { const el = document.getElementById(id); if (el) el.style.display = "none"; });
 }
 
 function pintarBotonesRuta() {
@@ -515,8 +464,7 @@ function recuperarUltimaTirada() {
         lecturaTexto = s.lecturaTexto; sesionLibro = s.sesionLibro || []; histLibro = s.histLibro || [];
         sesionSob = s.sesionSob || []; histSob = s.histSob || [];
 
-        ocultarPaneles();
-        document.getElementById("paso-lectura").style.display = "block";
+        ocultarPaneles(); document.getElementById("paso-lectura").style.display = "block";
         cargarImgSegura(document.getElementById("imgArcano"), document.getElementById("fbArcano"), carta1.img);
         cargarImgSegura(document.getElementById("imgEnsenanza"), document.getElementById("fbEnsenanza"), carta2.img);
         document.getElementById("lblArcanoTit").textContent = carta1.nom;
@@ -531,14 +479,11 @@ function abrirSesionLibro() {
     detenerVoz(); ocultarPaneles();
     document.getElementById("paso-libro").style.display = "block";
     document.getElementById("lblLibroNombre").textContent = tomoAsig.titulo;
-    const box = document.getElementById("libroChatBox");
-    box.innerHTML = "";
+    const box = document.getElementById("libroChatBox"); box.innerHTML = "";
     if (sesionLibro.length === 0) {
         const intro = `Bienvenido exclusivamente a ${tomoAsig.titulo}, ${datosUser.nom}. Trabajaremos tus 21 días sobre ${tomoAsig.foco}. Escribe o dicta tu pregunta arriba para empezar.`;
         agregarMsgEn("libroChatBox", "ia", tomoAsig.titulo, intro);
-        sesionLibro.push({ quie:tomoAsig.titulo, txt:intro });
-        guardarSesionActual();
-        reproducirAudio(intro);
+        sesionLibro.push({ quie:tomoAsig.titulo, txt:intro }); guardarSesionActual(); reproducirAudio(intro);
     } else {
         sesionLibro.forEach(x => agregarMsgEn("libroChatBox", x.quie.includes(datosUser.nom) ? "u" : "ia", x.quie, x.txt));
     }
@@ -549,14 +494,11 @@ function abrirSoberana() {
     document.getElementById("paso-soberana").style.display = "block";
     document.getElementById("tituloVideoExclusivo").textContent = `👇 TU VIDEO EXCLUSIVO: ${videoExclusivo.tit} (Pulsa ▶ aquí abajo)`;
     document.getElementById("iframeVideoWeb").src = `https://www.youtube.com/embed/${videoExclusivo.id}?rel=0`;
-    const box = document.getElementById("sobChatBox");
-    box.innerHTML = "";
+    const box = document.getElementById("sobChatBox"); box.innerHTML = "";
     if (sesionSob.length === 0) {
         const guia = `Mira arriba tu video exclusivo (${videoExclusivo.tit}). Al terminar, hablaremos directo a tu médula espinal y células madre desde el YO SOY: reciclar, borrar, reciclar, reprogramar; ${FRASE_VEL}.`;
         agregarMsgEn("sobChatBox", "ia", "LEO • Conciencia Pura (YO SOY)", guia);
-        sesionSob.push({ quie:"Activación Soberana", txt:guia });
-        guardarSesionActual();
-        reproducirAudio(guia);
+        sesionSob.push({ quie:"Activación Soberana", txt:guia }); guardarSesionActual(); reproducirAudio(guia);
     } else {
         sesionSob.forEach(x => agregarMsgEn("sobChatBox", x.quie === datosUser.nom ? "u" : "ia", x.quie, x.txt));
     }
@@ -572,8 +514,7 @@ async function consultarLeoSoberana(texto) {
         const d = await r.json();
         const resp = limpiarTxt(d.respuesta || `YO SOY hablando a mi médula espinal y células madre: reciclar, borrar, reciclar, reprogramar; ${FRASE_VEL}.`);
         histSob.push({ rol:"usuario", texto:texto }); histSob.push({ rol:"asistente", texto:resp });
-        sesionSob.push({ quie:"LEO (YO SOY)", txt:resp });
-        guardarSesionActual();
+        sesionSob.push({ quie:"LEO (YO SOY)", txt:resp }); guardarSesionActual();
         agregarMsgEn("sobChatBox", "ia", "LEO • Conciencia Pura (YO SOY)", resp);
         reproducirAudio(resp, d.audio_base64, d.audio_mime);
     } catch(e) {
@@ -587,8 +528,7 @@ function enviarMensajeSob(forz = null) {
     if (!m) return;
     if (forz === null) inp.value = "";
     agregarMsgEn("sobChatBox", "u", datosUser.nom, m);
-    sesionSob.push({ quie:datosUser.nom, txt:m });
-    guardarSesionActual();
+    sesionSob.push({ quie:datosUser.nom, txt:m }); guardarSesionActual();
     consultarLeoSoberana(m);
 }
 
@@ -598,11 +538,9 @@ function volverALectura() {
     ocultarPaneles(); document.getElementById("paso-lectura").style.display = "block";
 }
 function nuevaConsulta() {
-    if (tipoAcceso === "invitado" && localStorage.getItem("aurion_oraculo_inv_usado") === "1") {
-        alert("Tu pase de invitación (1 lectura) ya fue usado. Descarga tu PDF o solicita una clave completa con Sol Sánchez.");
-        return;
-    }
-    volverALectura(); mostrarPortalEntrada();
+    detenerVoz();
+    const ifr = document.getElementById("iframeVideoWeb"); if (ifr) ifr.src = "";
+    ocultarPaneles(); document.getElementById("paso-entrada").style.display = "block";
 }
 
 function agregarMsgEn(boxId, tipo, autor, txt) {
@@ -628,8 +566,7 @@ async function enviarMensajeLibro(forzado = null) {
         });
         const d = await r.json();
         const resp = limpiarTxt(d.respuesta || `YO SOY observando tu pregunta desde la Conciencia Pura y reciclando la memoria vieja en la médula espinal; ${FRASE_VEL}.`);
-        histLibro.push({ rol:"asistente", texto:resp }); sesionLibro.push({ quie:tomoAsig.titulo, txt:resp });
-        guardarSesionActual();
+        histLibro.push({ rol:"asistente", texto:resp }); sesionLibro.push({ quie:tomoAsig.titulo, txt:resp }); guardarSesionActual();
         document.getElementById("lblLibroEstado").innerHTML = `📖 Exclusivo: <strong>${esc(tomoAsig.titulo)}</strong>`;
         agregarMsgEn("libroChatBox", "ia", tomoAsig.titulo, resp);
         reproducirAudio(resp, d.audio_base64, d.audio_mime);
@@ -679,7 +616,7 @@ function exportarPDF() {
     let dias21 = "";
     for (let i = 1; i <= 21; i++) dias21 += `<div class="d-item">[ ] Día ${i} &bull; Horario: _______</div>`;
 
-    w.document.write(`<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>Oráculo Activación Soberana - ${esc(datosUser.nom)}</title><style>body{font-family:Georgia,serif;color:#1E293B;margin:24px;line-height:1.5;}.no-p{background:#0C111B;color:#F6E7B0;padding:12px 14px;border-radius:10px;text-align:center;margin-bottom:18px;font-family:Arial,sans-serif;}.btn-p{background:#D4AF37;color:#060910;border:none;padding:11px 22px;border-radius:22px;font-weight:bold;cursor:pointer;font-size:15px;margin-top:8px;width:100%;}h1,h2{color:#7A5C14;border-bottom:1.5px solid #D4AF37;padding-bottom:4px;margin-top:16px;}.datos{background:#F8FAFC;border:1px solid #CBD5E1;padding:10px 14px;border-radius:8px;font-size:0.9rem;}.cartas{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:14px 0;}.c-box{width:200px;text-align:center;border:1.5px solid #D4AF37;padding:8px;border-radius:10px;}.c-box img{width:100%;height:260px;object-fit:cover;border-radius:6px;}.msg{border-left:3px solid #D4AF37;padding:6px 10px;margin:8px 0;background:#FAFAFA;}.plan21{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px;font-size:0.82rem;font-family:Arial,sans-serif;}.d-item{border:1px solid #CBD5E1;padding:6px;border-radius:6px;background:#F8FAFC;}.btn-lib{display:inline-block;background:#0C111B;color:#F6E7B0;padding:8px 14px;border-radius:16px;text-decoration:none;font-family:Arial,sans-serif;font-weight:bold;margin:6px 0;}.pie{margin-top:24px;font-size:0.75rem;color:#64748B;text-align:center;border-top:1px solid #E2E8F0;padding-top:10px;}@media print{.no-p{display:none;}}</style></head><body><div class="no-p"><div><strong>Cómo guardar en PDF:</strong> toca el botón dorado y arriba elige <em>"Guardar como PDF"</em>.</div><button class="btn-p" onclick="window.print()">📥 GUARDAR EN MI CELULAR COMO PDF</button></div><div style="text-align:center;"><img src="${uPort}" style="width:70px;height:70px;border-radius:50%;border:2px solid #D4AF37;object-fit:cover;"></div><h1>Oráculo de Activación Soberana • AURIONCARE</h1><div class="datos"><strong>Nombre:</strong> ${esc(datosUser.nom)} &bull; <strong>Nacimiento:</strong> ${esc(datosUser.fec)} (${esc(datosUser.perf.resumen)})<br><strong>Ubicación:</strong> ${esc(datosUser.lug)}, ${esc(datosUser.pais)} &bull; <strong>Área:</strong> ${esc(datosUser.tema)}<br><strong>Consulta:</strong> ${esc(datosUser.preg)}<br><strong>Video Exclusivo Asignado:</strong> ${esc(videoExclusivo.tit)}<br><strong>Libro Exclusivo Asignado:</strong> ${esc(tomoAsig.titulo)}<br><a class="btn-lib" href="${linkLibroUnico}" target="_blank">📖 Abrir SOLO mi Libro Asignado (${esc(tomoAsig.titulo)})</a></div><div class="cartas"><div class="c-box"><img src="${u1}" alt="Carta 3D"><div><strong>${esc(carta1?.nom||"")}</strong></div></div><div class="c-box"><img src="${u2}" alt="Enseñanza"><div><strong>${esc(carta2?.nom||"")}</strong></div></div></div><h2>1. Lectura de Conciencia, Células Madre &amp; Nueva Oración</h2><p>${esc(lecturaTexto).replace(/\n/g,"<br>")}</p><h2>2. Preguntas y Sesión en ${esc(tomoAsig.titulo)}</h2>${dlgL}${dlgS}<h2>4. Mi Plan de 21 Días (Cambio de Hábito y Frecuencia)</h2><p><em>Elige tu horario diario. Pasa la luz del corazón por tu médula espinal hacia la bandeja de reciclaje ("reciclar, borrar, reciclar, reprogramar") y despierta la cualidad como quien saca la mejor vajilla para un invitado especial, al 100%, tiempo infinito, ${FRASE_VEL}.</em></p><div class="plan21">${dias21}</div><div class="pie">Creado por Sol Sánchez &bull; AURIONCARE. Trabajo simbólico y reflexivo mediante el poder de la palabra consciente; quien realiza su propio cambio es la persona. No predice el futuro ni reemplaza atención médica, psicológica o financiera.</div></body></html>`);
+    w.document.write(`<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>Oráculo Activación Soberana - ${esc(datosUser.nom)}</title><style>body{font-family:Georgia,serif;color:#1E293B;margin:24px;line-height:1.5;}.no-p{background:#0C111B;color:#F6E7B0;padding:12px 14px;border-radius:10px;text-align:center;margin-bottom:18px;font-family:Arial,sans-serif;}.btn-p{background:#D4AF37;color:#060910;border:none;padding:11px 22px;border-radius:22px;font-weight:bold;cursor:pointer;font-size:15px;margin-top:8px;width:100%;}h1,h2{color:#7A5C14;border-bottom:1.5px solid #D4AF37;padding-bottom:4px;margin-top:16px;}.datos{background:#F8FAFC;border:1px solid #CBD5E1;padding:10px 14px;border-radius:8px;font-size:0.9rem;}.cartas{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:14px 0;}.c-box{width:200px;text-align:center;border:1.5px solid #D4AF37;padding:8px;border-radius:10px;}.c-box img{width:100%;height:260px;object-fit:cover;border-radius:6px;}.msg{border-left:3px solid #D4AF37;padding:6px 10px;margin:8px 0;background:#FAFAFA;}.plan21{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px;font-size:0.82rem;font-family:Arial,sans-serif;}.d-item{border:1px solid #CBD5E1;padding:6px;border-radius:6px;background:#F8FAFC;}.btn-lib{display:inline-block;background:#0C111B;color:#F6E7B0;padding:8px 14px;border-radius:16px;text-decoration:none;font-family:Arial,sans-serif;font-weight:bold;margin:6px 0;}.pie{margin-top:24px;font-size:0.75rem;color:#64748B;text-align:center;border-top:1px solid #E2E8F0;padding-top:10px;}@media print{.no-p{display:none;}}</style></head><body><div class="no-p"><div><strong>Cómo guardar en PDF:</strong> toca el botón dorado y arriba elige <em>"Guardar como PDF"</em>.</div><button class="btn-p" onclick="window.print()">📥 GUARDAR EN MI CELULAR COMO PDF</button></div><div style="text-align:center;"><img src="${uPort}" style="width:74px;height:74px;border-radius:50%;border:2px solid #D4AF37;object-fit:cover;"></div><h1>Oráculo de Activación Soberana • AURIONCARE</h1><div class="datos"><strong>Nombre:</strong> ${esc(datosUser.nom)} &bull; <strong>Nacimiento:</strong> ${esc(datosUser.fec)} (${esc(datosUser.perf.resumen)})<br><strong>Ubicación:</strong> ${esc(datosUser.lug)}, ${esc(datosUser.pais)} &bull; <strong>Área:</strong> ${esc(datosUser.tema)}<br><strong>Consulta:</strong> ${esc(datosUser.preg)}<br><strong>Video Exclusivo Asignado:</strong> ${esc(videoExclusivo.tit)}<br><strong>Libro Exclusivo Asignado:</strong> ${esc(tomoAsig.titulo)}<br><a class="btn-lib" href="${linkLibroUnico}" target="_blank">📖 Abrir SOLO mi Libro Asignado (${esc(tomoAsig.titulo)})</a></div><div class="cartas"><div class="c-box"><img src="${u1}" alt="Carta 3D"><div><strong>${esc(carta1?.nom||"")}</strong></div></div><div class="c-box"><img src="${u2}" alt="Enseñanza"><div><strong>${esc(carta2?.nom||"")}</strong></div></div></div><h2>1. Lectura de Conciencia, Células Madre &amp; Nueva Oración</h2><p>${esc(lecturaTexto).replace(/\n/g,"<br>")}</p><h2>2. Preguntas y Sesión en ${esc(tomoAsig.titulo)}</h2>${dlgL}${dlgS}<h2>4. Mi Plan de 21 Días (Cambio de Hábito y Frecuencia)</h2><p><em>Elige tu horario diario. Pasa la luz del corazón por tu médula espinal hacia la bandeja de reciclaje ("reciclar, borrar, reciclar, reprogramar") y despierta la cualidad como quien saca la mejor vajilla para un invitado especial, al 100%, tiempo infinito, ${FRASE_VEL}.</em></p><div class="plan21">${dias21}</div><div class="pie">Creado por Sol Sánchez &bull; AURIONCARE. Trabajo simbólico y reflexivo mediante el poder de la palabra consciente; quien realiza su propio cambio es la persona. No predice el futuro ni reemplaza atención médica, psicológica o financiera.</div></body></html>`);
     w.document.close();
 }
 
@@ -701,6 +638,7 @@ window.addEventListener("DOMContentLoaded", () => {
     }
     try {
         const p = JSON.parse(localStorage.getItem("aurion_oraculo_perfil") || "{}");
+        if (p.clave) document.getElementById("inClave").value = p.clave;
         if (p.nom) document.getElementById("inNombre").value = p.nom;
         if (p.fec) document.getElementById("inFecha").value = p.fec;
         if (p.pais) document.getElementById("inPais").value = p.pais;
@@ -709,30 +647,19 @@ window.addEventListener("DOMContentLoaded", () => {
         if (p.voz) document.getElementById("inVoz").value = p.voz;
         if (p.preg) document.getElementById("inPregunta").value = p.preg;
     } catch(e) {}
+
+    const params = new URLSearchParams(window.location.search);
+    const claveUrl = (params.get("clave") || "").trim().toUpperCase();
+    const invUrl = (params.get("invitado") || "").trim();
+    if (claveUrl) document.getElementById("inClave").value = claveUrl;
+    else if (invUrl && /^\d+$/.test(invUrl)) document.getElementById("inClave").value = "INVITADO" + invUrl;
+
     try {
         const ses = JSON.parse(localStorage.getItem("aurion_oraculo_sesion_v1") || "null");
         if (ses && ses.ts && (Date.now() - ses.ts < 86400000) && ses.lecturaTexto) {
             document.getElementById("btnRecuperarSesion").style.display = "block";
         }
     } catch(e) {}
-
-    const params = new URLSearchParams(window.location.search);
-    const claveUrl = (params.get("clave") || "").trim().toUpperCase();
-    const invUrl = params.get("invitado");
-    if (claveUrl && CLAVES_OK[claveUrl]) localStorage.setItem("aurion_oraculo_acceso", claveUrl);
-    else if (invUrl === "1") localStorage.setItem("aurion_oraculo_acceso", "INVITADO1");
-
-    const guardada = (localStorage.getItem("aurion_oraculo_acceso") || "").toUpperCase();
-    if (guardada && CLAVES_OK[guardada]) {
-        tipoAcceso = CLAVES_OK[guardada];
-        if (tipoAcceso === "invitado" && localStorage.getItem("aurion_oraculo_inv_usado") === "1" && !localStorage.getItem("aurion_oraculo_sesion_v1")) {
-            ocultarPaneles(); document.getElementById("paso-acceso").style.display = "block";
-        } else {
-            mostrarPortalEntrada();
-        }
-    } else {
-        ocultarPaneles(); document.getElementById("paso-acceso").style.display = "block";
-    }
 });
 </script>
 </body>
